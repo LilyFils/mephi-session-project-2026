@@ -1,0 +1,174 @@
+    1  lsblk
+    2  sudo poweroff
+    3  lsblk
+    4  ip a
+    5  sudo dhclient enp0s3
+    6  ip a
+    7  sudo poweroff
+    8  ip a 
+    9  nmcli connection show
+   10  sudo nmcli connection modify "Проводное подключение 1" ipv4.addresses 192.168.1.100/24 ipv4.gateway 192.168.1.1 ipv4.dns 8.8.8.8 ipv4.method manual
+   11  sudo nmcli connection down "Проводное подключение 1"
+   12  sudo nmcli connection up "Проводное подключение 1"
+   13  ip a
+   14  ip route
+   15  ping -c 4 8.8.8.8
+   16  sudo hostnamectl set-hostname mephi-2026.domain.local
+   17  hostname
+   18  ping -c 4 192.168.1.1 > ~/network_check.txt
+   19  ping -c 4 8.8.8.8 >> ~/network_check.txt
+   20  cat ~/network_check.txt
+   21  sudo dnf install nginx tcpdump libcap-ng-utils -y
+   22  sudo nmcli connection up "Проводное подключение 1" ipv4.method auto
+   23  sudo nmcli connection modify "Проводное подключение 1" ipv4.method auto
+   25  sudo nmcli connection modify "Проводное подключение 1" ipv4.method auto
+   26  sudo nmcli connection down "Проводное подключение 1"
+   27  sudo nmcli connection up "Проводное подключение 1"
+   28  ip a 
+   29  sudo nmcli connection modify "Проводное подключение 1" ipv4.addresses ""
+   30  sudo nmcli connection modify "Проводное подключение 1" ipv4.gateway ""
+   31  sudo nmcli connection modify "Проводное подключение 1" ipv4.dns ""
+   32  sudo nmcli connection modify "Проводное подключение 1" ipv4.addresses ""
+   33  sudo nmcli connection modify "Проводное подключение 1" ipv4.method auto
+   34  sudo nmcli connection down "Проводное подключение 1"
+   35  sudo nmcli connection up "Проводное подключение 1"
+   36  ip a 
+   37  ip route
+   38  sudo dnf install nginx tcpdump libcap-ng-utils -y
+   39  nginx -v
+   40  tcpdump --version
+   41  getcap -v
+   42  cd /tmp
+   43  dnf download tcpdump
+   44  sudo rpm -ivh tcpdump*.rpm
+   45  lsblk
+   46  sudo fdisk /dev/sdb
+   47  lsblk
+   48  sudo mkfs.ext4 -L MEPHI_DATA /dev/sdb1
+   49  lsblk -f
+   50  sudo mkdir -p /data/mephi-web
+   51  sudo mount /dev/sdb1 /data/mephi-web
+   52  df -h
+   53  sudo nano /etc/fstab
+   54  sudo mount -a
+   55  df -h
+   56  sudo systemctl start nginx
+   57  sudo systemctl enable nginx
+   58  systemctl status nginx
+   59  journalctl -u nginx --since "5 minutes ago
+   60  journalctl -u nginx --since "5 minutes ago" > /tmp/nginx_recent_logs.txt
+   61  cat /tmp/nginx_recent_logs.txt
+   62  sudo useradd -m mephi-admin
+   63  sudo passwd mephi-admin
+   64  sudo groupadd mephi-devs
+   65  sudo usermod -aG mephi-devs mephi-admin
+   66  sudo chown -R mephi-admin:mephi-devs /data/mephi-web
+   67  sudo chmod 2775 /data/mephi-web
+   68  ls -ld /data/mephi-web
+   69  getenforce
+   70  sudo semanage fcontext -a -t httpd_sys_content_t "/data/mephi-web(/.*)?"
+   71  sudo restorecon -Rv /data/mephi-web
+   72  sudo chmod u-s /usr/sbin/tcpdump
+   73  sudo setcap cap_net_raw,cap_net_admin+ep /usr/sbin/tcpdump
+   74  getcap /usr/sbin/tcpdump
+   75  sudo -u mephi-admin tcpdump --help
+   76  sudo nano /etc/ssh/denied_users
+   77  sudo nano /etc/pam.d/login
+   78  sudo nano /etc/pam.d/sshd
+   79  sudo systemctl restart sshd
+   80  su - mephi-admin
+   81  sudo usermod -aG wheel mephi-admin
+   82  su - mephi-admin
+   83  sudo nano /etc/nginx/nginx.conf
+   84  sudo nginx -t
+   85  sudo systemctl restart nginx
+   86  curl http://localhost
+   87  sudo nmcli connection modify "Проводное подключение 1" ipv4.addresses 192.168.1.100/24
+   88  sudo nmcli connection modify "Проводное подключение 1" ipv4.gateway 192.168.1.1
+   89  sudo nmcli connection modify "Проводное подключение 1" ipv4.method manual
+   90  sudo nmcli connection up "Проводное подключение 1"
+   91  ip a
+   92  curl http://192.168.1.100
+   93  history > ~/project_history.txt
+   94  ping -c 4 192.168.1.1 > ~/network_check.txt
+   95  ping -c 4 8.8.8.8 >> ~/network_check.txt
+   96  journalctl -u nginx --since "5 minutes ago" > ~/nginx_recent_logs.txt
+   97  cp /etc/fstab ~/fstab.txt
+   98  getenforce > ~/selinux_status.txt
+   99  ls -Zd /data/mephi-web > ~/file_contexts.txt
+  100  getcap /usr/sbin/tcpdump > ~/tcpdump_capabilities.txt
+  101  stat /data/mephi-web > ~/permissions.txt
+  102  id mephi-admin > ~/users_groups.txt
+  103  getent group mephi-devs >> ~/users_groups.txt
+  104  curl -s http://192.168.1.100 > ~/curl_output.txt
+  105  curl http://192.168.1.100
+  106  ls ~
+  107  cd ~
+  108  git init
+  109  git add *
+  110  git commit -m "MEPHI session project 2026"
+  111  git branch -M main
+  112  git remote add origin https://github.com/LilyFils/mephi-session-project-2026.git
+  113  git push -u origin main
+  114  cp /data/mephi-web/index.html ~
+  115  cat ~/index.html
+  116  sudo nmcli connection modify "Проводное подключение 1" ipv4.method auto
+  117  sudo nmcli connection down "Проводное подключение 1"
+  118  sudo nmcli connection up "Проводное подключение 1"
+  119  ip a
+  120  cd ~
+  121  dnf download tcpdump
+  122  nmcli dev wifi
+  123  nmcli def wifi connect "SNR-CPE-D97B
+  124  nmcli def wifi connect "SNR-CPE-D97B" password "rUxpgWz3DSac"
+  125  nmcli dev wifi connect "SNR-CPE-D97B
+  126  nmcli dev wifi connect "SNR-CPE-D97B" password "rUxpgWz3DSac"
+  127  nmcli radio wifi
+  128  nmcli dev wifi
+  129  sudo nmcli connection modify "Проводное подключение 1" ipv4.method auto
+  130  sudo nmcli connection down "Проводное подключение 1"
+  131  sudo nmcli connection up "Проводное подключение 1"
+  132  ip a
+  133  sudo nmcli connection modify "Проводное подключение 1" ipv4.addresses ""
+  134  sudo nmcli connection modify "Проводное подключение 1" ipv4.method auto
+  135  sudo nmcli connection down "Проводное подключение 1"
+  136  sudo nmcli connection up "Проводное подключение 1"
+  137  ip a
+  138  sudo poweroff
+  139  nmcli device
+  140  ncmli connection show
+  141  nmcli connection show
+  142  sudo nmcli connection up "Проводное подключение 1"
+  143  ip route
+  144  ncmli connection modify "Проводное подключение 1" ipv4.route-metric 10
+  145  nmcli connection modify "Проводное подключение 1" ipv4.route-metric 10
+  146  nmcli connection up "Проводное подключение 1"
+  147  ip route
+  148  ip a
+  149  sudo nmcli connection modify "Проводное подключение 1" ipv4.gateway ""
+  150  sudo nmcli connection modify "Проводное подключение 1" ipv4.method auto
+  151  sudo nmcli connection down "Проводное подключение 1"
+  152  sudo nmcli connection up "Проводное подключение 1"
+  153  ip a
+  154  ip route
+  155  ls
+  156  ip a
+  157  dnf download tpcdump
+  158  ls ~
+  159  ping -c 3 8.8.8.8
+  160  sudo dnf makecache
+  161  dnf download tcpdump
+  162  mv tcpdump*.rpm tcpdump.rpm
+  163  ~ ls
+  164  ls
+  165  ip a
+  166  curl http://192.168.1.100
+  167  ls
+  168  cat ~/curl_output.txt
+  169  cat ~/network_check.txt
+  170  cat ~/selinux_status.txt
+  171  curl http://localhost
+  172  ping -c 4 8.8.8.8 > ~/network_check.txt
+  173  cat ~/network_check.txt
+  174  cat ~/project_history.txt
+  175  nano ~/project_history.txt
